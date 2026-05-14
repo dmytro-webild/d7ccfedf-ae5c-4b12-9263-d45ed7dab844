@@ -2,6 +2,7 @@
 
 import { ThemeProvider } from "@/providers/themeProvider/ThemeProvider";
 import ReactLenis from "lenis/react";
+import { useState } from "react";
 import ContactSplitForm from '@/components/sections/contact/ContactSplitForm';
 import FaqDouble from '@/components/sections/faq/FaqDouble';
 import FeatureBorderGlow from '@/components/sections/feature/featureBorderGlow/FeatureBorderGlow';
@@ -12,9 +13,21 @@ import PricingCardEight from '@/components/sections/pricing/PricingCardEight';
 import ProductCardThree from '@/components/sections/product/ProductCardThree';
 import SplitAbout from '@/components/sections/about/SplitAbout';
 import TestimonialCardTwelve from '@/components/sections/testimonial/TestimonialCardTwelve';
-import { ShieldCheck, Smartphone, Zap } from "lucide-react";
+import { ShieldCheck, Smartphone, Zap, Settings } from "lucide-react";
 
 export default function LandingPage() {
+  const [showAdmin, setShowAdmin] = useState(false);
+
+  const handleAdminAuth = () => {
+    const password = prompt("Enter admin password:");
+    if (password === "moon5235f") {
+      setShowAdmin(true);
+      alert("Admin Mode Enabled: You can now customize pricing and features.");
+    } else {
+      alert("Incorrect password.");
+    }
+  };
+
   return (
     <ThemeProvider
         defaultButtonVariant="expand-hover"
@@ -174,6 +187,14 @@ export default function LandingPage() {
       copyrightText="© 2025 Agency X | Admin Access: moon5235f"
     />
   </div>
+
+  <button
+    onClick={handleAdminAuth}
+    className="fixed bottom-6 right-6 p-4 bg-primary text-primary-cta-text rounded-full shadow-2xl hover:scale-110 transition-transform z-[9999]"
+    aria-label="Admin Panel"
+  >
+    <Settings className="w-6 h-6" />
+  </button>
       </ReactLenis>
     </ThemeProvider>
   );
