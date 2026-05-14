@@ -5,7 +5,7 @@ import ReactLenis from "lenis/react";
 import { useState } from "react";
 import ContactSplitForm from '@/components/sections/contact/ContactSplitForm';
 import FaqDouble from '@/components/sections/faq/FaqDouble';
-import FeatureBorderGlow from '@/components/sections/feature/featureBorderGlow/FeatureBorderGlow';
+import FeatureCardTwentyFive from '@/components/sections/feature/FeatureCardTwentyFive';
 import FooterCard from '@/components/sections/footer/FooterCard';
 import HeroSplitDualMedia from '@/components/sections/hero/HeroSplitDualMedia';
 import NavbarStyleApple from '@/components/navbar/NavbarStyleApple/NavbarStyleApple';
@@ -89,14 +89,14 @@ export default function LandingPage() {
   </div>
 
   <div id="features" data-section="features">
-      <FeatureBorderGlow
+      <FeatureCardTwentyFive
       animationType="slide-up"
       textboxLayout="default"
       useInvertedBackground={true}
       features={[
-        { icon: Zap, title: "Ultra-Fast Load", description: "Optimized performance for better ranking." },
-        { icon: Smartphone, title: "Responsive First", description: "Seamless experience on all devices." },
-        { icon: ShieldCheck, title: "Secure Infrastructure", description: "Rock-solid protection for your data." },
+        { title: "Ultra-Fast Load", description: "Optimized performance for better ranking.", icon: Zap, mediaItems: [{ imageSrc: "http://img.b2bpic.net/free-photo/laptop-with-blank-screen-on-wooden-table_144627-46387.jpg" }, { imageSrc: "http://img.b2bpic.net/free-photo/server-room-with-racks_1262-11340.jpg" }] },
+        { title: "Responsive First", description: "Seamless experience on all devices.", icon: Smartphone, mediaItems: [{ imageSrc: "http://img.b2bpic.net/free-photo/man-using-smartphone-in-cafe_144627-24898.jpg" }, { imageSrc: "http://img.b2bpic.net/free-photo/tablet-with-responsive-web-design_1150-13612.jpg" }] },
+        { title: "Secure Infrastructure", description: "Rock-solid protection for your data.", icon: ShieldCheck, mediaItems: [{ imageSrc: "http://img.b2bpic.net/free-photo/cyber-security-concept-with-lock-icon_1150-6712.jpg" }, { imageSrc: "http://img.b2bpic.net/free-photo/data-protection-concept_1262-4302.jpg" }] },
       ]}
       title="Why Choose Our Services"
       description="Industry leading standards integrated into every project."
